@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A little apology</title>
+<style>
+  :root { --lav:#e9e0ff; --ink:#51456d; --pink:#f8dce8; }
+  * { box-sizing:border-box; }
+  body {
+    margin:0; min-height:100vh; display:grid; place-items:center; padding:22px;
+    font-family: "Trebuchet MS", system-ui, sans-serif; color:var(--ink);
+    background: radial-gradient(circle at 15% 15%, #fff 0 8%, transparent 30%),
+                linear-gradient(135deg,#f8eafa,#e8e5ff 55%,#fff0f3);
+    overflow-x:hidden;
+  }
+  .card {
+    width:min(100%,440px); background:rgba(255,255,255,.82);
+    border:1px solid rgba(255,255,255,.95); border-radius:28px;
+    padding:30px 25px 28px; text-align:center;
+    box-shadow:0 18px 55px rgba(99,75,135,.15);
+    position:relative;
+  }
+  .tiny { letter-spacing:3px; text-transform:uppercase; font-size:10px; color:#9b8ab9; }
+  .flower { font-size:35px; margin:12px 0 5px; }
+  h1 { font-family: Georgia,serif; font-weight:normal; font-size:36px; margin:8px 0 12px; }
+  .intro { line-height:1.7; font-size:15px; color:#746889; margin:0 auto 22px; max-width:320px; }
+  .envelope-wrap { margin:18px auto 22px; width:190px; height:130px; position:relative; }
+  .envelope {
+    position:absolute; inset:20px 0 0; height:105px; border-radius:10px;
+    background:linear-gradient(145deg,#d9cdf9,#c8b8ef);
+    box-shadow:0 9px 20px #b7a7d455;
+  }
+  .envelope:before {
+    content:""; position:absolute; inset:0;
+    background:linear-gradient(35deg,transparent 49%,#eee8ff 50%) left bottom/50% 100% no-repeat,
+               linear-gradient(-35deg,transparent 49%,#e6ddff 50%) right bottom/50% 100% no-repeat;
+    border-radius:0 0 10px 10px;
+  }
+  .flap {
+    position:absolute; top:20px; left:0; width:0; height:0;
+    border-left:95px solid transparent; border-right:95px solid transparent;
+    border-top:65px solid #bca9e9; transform-origin:top; transition:transform .6s; z-index:3;
+  }
+  .heart { position:absolute; z-index:4; left:78px; top:55px; font-size:32px; transition:.4s; }
+  .open .flap { transform:rotateX(180deg); }
+  .open .heart { transform:translateY(-12px) scale(.8); opacity:0; }
+  button {
+    border:0; border-radius:999px; padding:13px 24px; cursor:pointer;
+    background:#8872b7; color:white; font-size:14px; letter-spacing:.3px;
+    box-shadow:0 7px 16px #8872b744; transition:transform .2s,background .2s;
+  }
+  button:hover { transform:translateY(-2px); background:#765fa8; }
+  .letter {
+    display:none; text-align:left; background:#fffaff; border:1px solid #eee5fa;
+    border-radius:18px; padding:20px; margin-top:22px; line-height:1.8;
+    font-size:14px; animation:rise .5s ease both;
+  }
+  .letter.show { display:block; }
+  .letter p { margin:0 0 13px; }
+  .sign { text-align:right; color:#8c78b5; font-family:Georgia,serif; font-size:17px; margin-top:18px!important; }
+  .footer { font-size:11px; color:#aa9fba; margin-top:22px; line-height:1.6; }
+  .spark { position:fixed; font-size:17px; opacity:.45; animation:float 6s ease-in-out infinite; pointer-events:none; }
+  .s1{top:12%;left:9%}.s2{top:22%;right:9%;animation-delay:1s}.s3{bottom:13%;left:13%;animation-delay:2s}.s4{bottom:17%;right:12%;animation-delay:3s}
+  @keyframes rise { from{opacity:0;transform:translateY(10px)} to{opacity:1;transform:translateY(0)} }
+  @keyframes float { 50%{transform:translateY(-13px) rotate(8deg)} }
+</style>
+</head>
+<body>
+<div class="spark s1">✿</div><div class="spark s2">♡</div><div class="spark s3">✧</div><div class="spark s4">♡</div>
+<main class="card">
+  <div class="tiny">a little note from me</div>
+  <div class="flower">🌷</div>
+  <h1>I'm sorry.</h1>
+  <p class="intro">I know I hurt your feelings, and I don't want to brush that aside or pretend it didn't happen.</p>
+  <div class="envelope-wrap" id="env">
+    <div class="envelope"></div><div class="flap"></div><div class="heart">♡</div>
+  </div>
+  <button id="openBtn" onclick="openLetter()">Open my little note ♡</button>
+  <section class="letter" id="letter">
+    <p>Hey you,</p>
+    <p>I'm genuinely sorry yaar.. meine apne gusse ki wajah se tujhe boldiya... i am really sorry.</p>
+    <p>Mujhe shant hoke apne gusse ko control karna chaiye tha... but ab kuch nhi keh sakta i am sorry maaf kardena pls.</p>
+    <p>I'm going to train myself to control on this anger.. maybe a little bit emotion too🥀 lets see.. just try to forget what i said their...</p>
+    <p>I am really obsessed.. i know but i dont think its about something bad.. if i ask about your health or mood it means i want to know how you are how my little baby is feeling.. how good or bad day she had its just my default i care about you very much thats the reason.</p>
+    <p>Again i am saying.. you dont have to take load, pressure,tension etc on your own... mein huna tumhare pass.. trust me agar tu mujhe batayegi apne dil ka haal apna sab kuch to jese pehle thik hua tha sab aur thik tha.. hum vese hi thik kar sakte h.. just trust me allu...</p>
+    <p>Hum sath mein sab thik kar sakte h ek akeli lakdi ko tod sakte h,sath wali ko nhi to ye baat yaad rakho aur bhagti kyu h.. bhagna to unko hota h jinka koi nhi.. lekin tu agar dekhegi to tere pass hamesha ek pagal admi hoga jo tere liye h...ab kese proof karu ki mein tere liye hamesha rahunga.. but i cant leave you as you see..</p>
+    <p>We were partner we are partner and will be... tu apne dil ka sab kuch chahe tuta futa ho vo bhi bata.. aur time hoye mood thik karna ho to forever us wali id pe jake dekha kar.. you will feel good i guess..💜</p>
+    <p class="sign">With sincerity,<br>Tera pagal💝</p>
+  </section>
+  <div class="footer">No pressure. Just an apology, from the heart. ♡</div>
+</main>
+<script>
+function openLetter(){
+  document.getElementById('env').classList.add('open');
+  document.getElementById('letter').classList.add('show');
+  document.getElementById('openBtn').textContent='A little note, just for you ♡';
+  document.getElementById('openBtn').disabled=true;
+}
+</script>
+</body>
+</html>
